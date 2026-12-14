@@ -1,0 +1,100 @@
+using System;
+using System.Collections;
+
+public abstract class Materyal
+{
+    public int Id { get; set; }
+    public string Baslik { get; set; }
+    public string Yazar { get; set; }
+    public string YayinYili { get; set; }
+    public bool oduncAlindimi { get; set; }
+
+    public Materyal(int id, string baslik, string yazar, string yayinyili)
+    {
+        Id = id;
+        Baslik = baslik;
+        Yazar = yazar;
+        YayinYili = yayinyili;
+        oduncAlindimi = false;
+    }
+
+    public abstract int OduncSuresiGun();
+    public abstract int GecikmeCezasi(int gecikenGun);
+
+    public bool OduncAl()
+    {
+        oduncAlindimi = true;
+        return true;
+    }
+
+    public void IadeEt()
+    {
+        oduncAlindimi = false;
+    }
+}
+
+public class Kitap : Materyal
+{
+    public string ISBN { get; set; }
+    public int SayfaSayisi { get; set; }
+
+    public Kitap (int id, string baslik, string yazar, string yayinyili, string isbn, int sayfasayisi)
+    {
+        ISBN=isbn;
+        SayfaSayisi = sayfasayisi;
+    }
+
+    public override int OduncSuresiGun()
+    {
+        return 14;
+    }
+
+    public override int GecikmeCezasi(int gecikenGun)
+    {
+        return gecikenGun * 100;
+    }
+}
+
+public class EKitap : Materyal
+{
+    public string Format { get; set; }
+    public int DosyaBoyutu { get; set; }
+
+    public EKitap(int id, string baslik, string yazar, string yayinyili, string format, string dosyabuyuklugu)
+    {
+        Format = format;
+        DosyaBoyutu = dosyabuyuklugu;
+    }
+
+    public override int OduncSuresiGun()
+    {
+        return 21;
+    }
+
+    public override int GecikmeCezasi(int gecikenGun)
+    {
+        return gecikenGun * 30;
+    }
+}
+
+public class KutuphaneYonetimi
+{
+    public readonly List<Materyal> materyals = new List<Materyal>();
+
+    public void MateryalEkle(Materyal materyal)
+    {
+        materyals.Add(materyal);
+    }
+
+    public OduncVer (int id)
+    {
+        Materyal materyal = Bul(id);
+        materyal.OduncAl();
+    }
+
+    public IadeAl(int id)
+    {
+        Materyal materyal =Bul(id);
+        materyal.IadeEt();
+    }
+}
